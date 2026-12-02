@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c5cfc" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+  <title>Página não encontrada — Construct Academy</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .not-found-wrap {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 32px;
+      max-width: 480px;
+    }
+    .not-found-code {
+      font-size: 7rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: -4px;
+    }
+    .not-found-emoji {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .not-found-wrap h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .not-found-wrap p {
+      color: var(--text2);
+      font-size: .95rem;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .not-found-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-ghost-404 {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      color: var(--text2);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .2s;
+    }
+    .btn-ghost-404:hover { background: var(--bg3); color: var(--text); }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="not-found-wrap" id="conteudo-principal">
+    <div class="not-found-code" aria-hidden="true">404</div>
+    <span class="not-found-emoji" aria-hidden="true">🔍</span>
+    <h1>Página não encontrada</h1>
+    <p>A página que você está procurando não existe, foi movida ou o link está incorreto.</p>
+    <div class="not-found-actions">
+      <a href="/" class="btn-primary">Ir para o início</a>
+      <a href="javascript:history.back()" class="btn-ghost-404">← Voltar</a>
+    </div>
+  </main>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Se logado, mostra atalho para o dashboard
+    const token = localStorage.getItem('ca_token');
+    if (token) {
+      const wrap = document.querySelector('.not-found-actions');
+      const btn  = document.createElement('a');
+      btn.href      = 'dashboard.html';
+      btn.className = 'btn-ghost-404';
+      btn.textContent = '🏠 Meu painel';
+      wrap.appendChild(btn);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c5cfc" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Aprenda a criar jogos com Construct 3 do zero. Trilhas estruturadas, vídeo aulas e certificados.">
+  <meta property="og:title" content="Construct Academy — Aprenda Construct 3 do Zero">
+  <meta property="og:description" content="Trilhas de aprendizado para criar jogos com Construct 3. Do iniciante ao avançado.">
+  <meta property="og:type" content="website">
+  <title>Construct Academy — Aprenda Construct 3 do Zero</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" aria-label="Navegação principal">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Construct Academy — página inicial">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        Construct<strong>Academy</strong>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li role="listitem"><a href="#sobre">Sobre</a></li>
+        <li role="listitem"><a href="#trilhas">Trilhas</a></li>
+        <li role="listitem"><a href="#depoimentos">Alunos</a></li>
+        <li role="listitem"><a href="pages/login.html" class="btn-nav-login">Entrar</a></li>
+        <li role="listitem"><a href="pages/register.html" class="btn-nav-cta">Começar grátis</a></li>
+        <li role="listitem"><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">☀️ Claro</button></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="conteudo-principal">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge" aria-hidden="true">
+        <span class="badge-dot"></span>
+        Plataforma oficial de Construct 3
+      </div>
+      <h1 class="hero-title" id="hero-titulo">
+        Crie seus próprios<br/>
+        <span class="gradient-text">jogos do zero</span><br/>
+        com Construct 3
+      </h1>
+      <p class="hero-subtitle">
+        Trilhas de aprendizado estruturadas, do iniciante ao avançado.
+        Vídeo aulas, atividades práticas e projetos reais que você sai da plataforma publicando.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/register.html" class="btn-primary">
+          Começar agora — é grátis
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#trilhas" class="btn-ghost">Ver as trilhas</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Estatísticas da plataforma">
+        <div class="stat" role="listitem">
+          <strong id="count-alunos" aria-label="Alunos ativos: carregando">0</strong>
+          <span>Alunos ativos</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat" role="listitem">
+          <strong id="count-aulas" aria-label="Aulas publicadas: carregando">0</strong>
+          <span>Aulas publicadas</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat" role="listitem">
+          <strong id="count-projetos" aria-label="Projetos entregues: carregando">0</strong>
+          <span>Projetos entregues</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="editor-mockup" role="img" aria-label="Exemplo de código no Construct 3">
+        <div class="editor-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="editor-title">meu-jogo.c3p</span>
+        </div>
+        <div class="editor-body">
+          <div class="code-line"><span class="kw">evento</span> <span class="fn">Início do Layout</span></div>
+          <div class="code-line indent"><span class="kw">ação</span> Sprite → <span class="fn">Criar objeto</span></div>
+          <div class="code-line indent"><span class="kw">ação</span> Score → <span class="fn">Definir valor</span> <span class="num">0</span></div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="kw">evento</span> <span class="fn">Teclado: Seta cima</span></div>
+          <div class="code-line indent"><span class="kw">ação</span> Player → <span class="fn">Mover</span> <span class="num">↑</span></div>
+          <div class="code-line">&nbsp;</div>
+          <div class="code-line"><span class="kw">evento</span> <span class="fn">Colisão Player — Inimigo</span></div>
+          <div class="code-line indent"><span class="kw">ação</span> Sistema → <span class="fn">Reiniciar layout</span></div>
+          <div class="cursor-blink" aria-hidden="true">|</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section-sobre" id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">Como funciona</div>
+      <h2 class="section-title" id="sobre-titulo">Uma trilha clara, do começo ao fim</h2>
+      <ol class="steps-grid" aria-label="Passos para aprender na plataforma">
+        <li class="step-card">
+          <div class="step-num" aria-hidden="true">01</div>
+          <h3>Assista a aula</h3>
+          <p>Cada módulo começa com uma vídeo aula objetiva, direto ao ponto, sem enrolação.</p>
+        </li>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <li class="step-card">
+          <div class="step-num" aria-hidden="true">02</div>
+          <h3>Faça a atividade</h3>
+          <p>Depois do vídeo, uma atividade prática reforça exatamente o que você acabou de aprender.</p>
+        </li>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <li class="step-card">
+          <div class="step-num" aria-hidden="true">03</div>
+          <h3>Avance na trilha</h3>
+          <p>Só após completar a etapa atual o próximo conteúdo é liberado. Sem pular etapas.</p>
+        </li>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <li class="step-card">
+          <div class="step-num" aria-hidden="true">04</div>
+          <h3>Ganhe seu certificado</h3>
+          <p>Ao terminar o módulo você recebe um certificado e sobe de nível na plataforma.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TRILHAS -->
+  <section class="section-trilhas" id="trilhas" aria-labelledby="trilhas-titulo">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">Trilhas disponíveis</div>
+      <h2 class="section-title" id="trilhas-titulo">Escolha seu ponto de partida</h2>
+      <div class="trilhas-grid" id="trilhasGrid" role="list" aria-label="Lista de trilhas de aprendizado">
+        <article class="trilha-card" role="listitem">
+          <div class="trilha-icon trilha-icon--starter" aria-hidden="true">🎮</div>
+          <div class="trilha-level">Iniciante</div>
+          <h3>Primeiros Passos</h3>
+          <p>Interface, eventos básicos, sprites e seu primeiro jogo completo.</p>
+          <div class="trilha-meta" aria-label="8 aulas, duração aproximada de 4 horas">
+            <span>8 aulas</span>
+            <span aria-hidden="true">·</span>
+            <span>~4h</span>
+          </div>
+          <a href="pages/login.html" class="btn-trilha">Acessar trilha</a>
+        </article>
+        <article class="trilha-card featured" role="listitem">
+          <div class="trilha-badge-feat">Mais popular</div>
+          <div class="trilha-icon trilha-icon--mid" aria-hidden="true">⚔️</div>
+          <div class="trilha-level">Intermediário</div>
+          <h3>Plataformer Completo</h3>
+          <p>Física, colisões, inimigos com IA, HUD, saves e exportação para web.</p>
+          <div class="trilha-meta" aria-label="14 aulas, duração aproximada de 8 horas">
+            <span>14 aulas</span>
+            <span aria-hidden="true">·</span>
+            <span>~8h</span>
+          </div>
+          <a href="pages/login.html" class="btn-trilha">Acessar trilha</a>
+        </article>
+        <article class="trilha-card" role="listitem">
+          <div class="trilha-icon trilha-icon--adv" aria-hidden="true">🚀</div>
+          <div class="trilha-level">Avançado</div>
+          <h3>Jogo Multiplayer</h3>
+          <p>Multiplayer peer-to-peer, sincronização de estado e ranking online.</p>
+          <div class="trilha-meta" aria-label="12 aulas, duração aproximada de 7 horas">
+            <span>12 aulas</span>
+            <span aria-hidden="true">·</span>
+            <span>~7h</span>
+          </div>
+          <a href="pages/login.html" class="btn-trilha">Acessar trilha</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section-depo" id="depoimentos" aria-labelledby="depo-titulo">
+    <div class="container">
+      <div class="section-label" aria-hidden="true">Alunos</div>
+      <h2 class="section-title" id="depo-titulo">O que estão dizendo</h2>
+      <div class="depo-grid" role="list" aria-label="Depoimentos de alunos">
+        <article class="depo-card" role="listitem">
+          <div class="depo-stars" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+          <blockquote>
+            <p>"Em 2 semanas eu já tinha um jogo publicado no itch.io. A trilha é muito bem estruturada."</p>
+          </blockquote>
+          <div class="depo-author">
+            <div class="depo-avatar" aria-hidden="true">GM</div>
+            <div>
+              <strong>Gabriel M.</strong>
+              <span>Concluiu Plataformer Completo</span>
+            </div>
+          </div>
+        </article>
+        <article class="depo-card" role="listitem">
+          <div class="depo-stars" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+          <blockquote>
+            <p>"O sistema de atividades obrigatórias fez toda a diferença. Eu realmente aprendi, não só assisti."</p>
+          </blockquote>
+          <div class="depo-author">
+            <div class="depo-avatar" aria-hidden="true">LC</div>
+            <div>
+              <strong>Larissa C.</strong>
+              <span>Concluiu Primeiros Passos</span>
+            </div>
+          </div>
+        </article>
+        <article class="depo-card" role="listitem">
+          <div class="depo-stars" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+          <blockquote>
+            <p>"As aulas são curtas e diretas. Nada de papo desnecessário — só o que importa."</p>
+          </blockquote>
+          <div class="depo-author">
+            <div class="depo-avatar" aria-hidden="true">RT</div>
+            <div>
+              <strong>Rafael T.</strong>
+              <span>Em andamento: Multiplayer</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section-cta" aria-labelledby="cta-titulo">
+    <div class="container">
+      <h2 id="cta-titulo">Pronto para criar seu primeiro jogo?</h2>
+      <p>Crie sua conta agora e acesse a primeira trilha completamente de graça.</p>
+      <a href="pages/register.html" class="btn-primary btn-large">Criar conta grátis</a>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Rodapé">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-icon" aria-hidden="true">◈</span>
+          Construct<strong>Academy</strong>
+          <p>A melhor plataforma para aprender Construct 3 em português.</p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <div class="footer-col">
+            <strong>Plataforma</strong>
+            <a href="#trilhas">Trilhas</a>
+            <a href="pages/login.html">Entrar</a>
+            <a href="pages/register.html">Criar conta</a>
+          </div>
+          <div class="footer-col">
+            <strong>Conta</strong>
+            <a href="pages/login.html">Login</a>
+            <a href="pages/register.html">Cadastro</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Construct Academy. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+  (async () => {
+    const grid = document.getElementById('trilhasGrid');
+    try {
+      const res  = await fetch('/api/stats/courses');
+      const data = await res.json();
+      const esc  = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      if (data.courses && data.courses.length > 0) {
+        grid.innerHTML = data.courses.map(c => `
+          <div class="trilha-card ${c.featured ? 'featured' : ''}">
+            ${c.featured ? '<div class="trilha-badge-feat">Mais popular</div>' : ''}
+            <div class="trilha-icon">${esc(c.emoji || '🎮')}</div>
+            <div class="trilha-level">${esc(c.level)}</div>
+            <h3>${esc(c.name)}</h3>
+            <p>${esc(c.shortDesc)}</p>
+            <div class="trilha-meta">
+              <span>${esc(c.lessonsCount)} aulas</span><span>·</span><span>${esc(c.duration)}</span>
+            </div>
+            <a href="pages/login.html" class="btn-trilha">Acessar trilha</a>
+          </div>
+        `).join('');
+      }
+    } catch {
+      // fallback estático já no DOM
+    }
+  })();
+  </script>
+</body>
+</html>

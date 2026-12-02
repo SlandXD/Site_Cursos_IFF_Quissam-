@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c5cfc" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Painel administrativo da Construct Academy.">
+  <meta property="og:title" content="Admin — Construct Academy">
+  <meta property="og:description" content="Painel administrativo da Construct Academy.">
+  <meta property="og:type" content="website">
+  <title>Admin — Construct Academy</title>
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+<a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+<div class="app-layout">
+
+  <aside class="sidebar" id="sidebar" aria-label="Menu lateral de administração">
+    <div class="sidebar-header">
+      <a href="/" class="sidebar-logo" aria-label="Construct Academy — página inicial">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        Construct<strong>Academy</strong>
+      </a>
+    </div>
+    <nav class="sidebar-nav" aria-label="Navegação do painel admin">
+      <div class="sidebar-section" aria-hidden="true">Painel Admin</div>
+      <a href="#" class="sidebar-link active" data-tab="overview">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+        Visão geral
+      </a>
+      <a href="#" class="sidebar-link" data-tab="courses">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.8"/></svg>
+        Trilhas
+      </a>
+      <a href="#" class="sidebar-link" data-tab="users">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Alunos
+      </a>
+      <a href="#" class="sidebar-link" data-tab="materials">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Materiais
+      </a>
+      <a href="#" class="sidebar-link" data-tab="backup">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke="currentColor" stroke-width="1.8"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke="currentColor" stroke-width="1.8"/></svg>
+        Backup
+      </a>
+      <div class="sidebar-section" style="margin-top:12px" aria-hidden="true">Conta</div>
+      <a href="#" class="sidebar-link" id="logoutBtn" aria-label="Sair da conta">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sair
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316)" aria-hidden="true">A</div>
+        <div>
+          <div class="user-name">Administrador</div>
+          <div class="user-level" style="color:var(--yellow)">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="conteudo-principal">
+    <header class="top-bar">
+      <button id="sidebarToggle" aria-label="Abrir menu lateral" aria-expanded="false" aria-controls="sidebar"
+        style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:4px">
+        <span aria-hidden="true" style="display:block;width:22px;height:2px;background:var(--text);border-radius:2px"></span>
+        <span aria-hidden="true" style="display:block;width:22px;height:2px;background:var(--text);border-radius:2px"></span>
+        <span aria-hidden="true" style="display:block;width:22px;height:2px;background:var(--text);border-radius:2px"></span>
+      </button>
+      <span class="top-bar-title" id="topBarTitle">Visão Geral</span>
+      <div style="position:relative">
+        <button id="bellBtn" aria-label="Notificações"
+          style="background:none;border:none;cursor:pointer;font-size:1.1rem;
+                 padding:6px;display:flex;align-items:center;gap:4px;color:var(--text2)">
+          <span aria-hidden="true">🔔</span>
+          <span id="bellBadge" aria-hidden="true"
+            style="display:none;position:absolute;top:0;right:0;
+                   background:var(--red);color:#fff;font-size:.6rem;
+                   font-weight:700;width:16px;height:16px;border-radius:50%;
+                   align-items:center;justify-content:center">0</span>
+        </button>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" style="margin-left:auto">☀️ Claro</button>
+    </header>
+
+    <!-- TAB: OVERVIEW -->
+    <div id="tab-overview" class="page-content tab-content">
+      <div class="admin-grid" id="overviewStats"></div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-header"><h3>Atividade recente</h3></div>
+        <table>
+          <thead><tr><th scope="col">Aluno</th><th scope="col">Ação</th><th scope="col">Trilha</th><th scope="col">Quando</th></tr></thead>
+          <tbody id="activityLog"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: COURSES -->
+    <div id="tab-courses" class="page-content tab-content" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:4px">Gerenciar Trilhas</h1>
+          <p style="color:var(--text2);font-size:.88rem">Crie, edite e organize os cursos e aulas.</p>
+        </div>
+        <button class="btn-sm" id="btnNewCourse">+ Nova trilha</button>
+      </div>
+      <div id="coursesList" class="modules-list"></div>
+    </div>
+
+    <!-- TAB: USERS -->
+    <div id="tab-users" class="page-content tab-content" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+        <div><h1 style="font-size:1.4rem;font-weight:800;margin-bottom:4px">Alunos cadastrados</h1></div>
+        <button class="btn-sm" id="btnExportCsv">📥 Exportar CSV</button>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <h3>Todos os alunos</h3>
+          <label for="searchUsers" class="sr-only">Buscar aluno</label>
+          <input id="searchUsers" type="search" placeholder="Buscar por nome ou email..."
+            style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:7px 12px;
+                   color:var(--text);font-size:.83rem;outline:none;width:240px" />
+        </div>
+        <table>
+          <thead><tr>
+            <th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Nível</th>
+            <th scope="col">XP</th><th scope="col">Trilhas</th><th scope="col">Cadastro</th><th scope="col">Ações</th>
+          </tr></thead>
+          <tbody id="usersList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: MATERIALS -->
+    <div id="tab-materials" class="page-content tab-content" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:4px">📚 Materiais das Aulas</h1>
+          <p style="color:var(--text2);font-size:.88rem">Gerencie apostilas e arquivos de apoio por trilha.</p>
+        </div>
+      </div>
+      <div id="adminMaterialsList"></div>
+    </div>
+    <!-- TAB: BACKUP -->
+    <div id="tab-backup" class="page-content tab-content" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:4px">💾 Backup do banco</h1>
+          <p style="color:var(--text2);font-size:.88rem">Um backup automático é gerado a cada 7 dias. Você também pode gerar e baixar um agora.</p>
+        </div>
+        <button class="btn-sm" id="btnNewBackup">💾 Gerar backup agora</button>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="admin-table-header"><h3>Backups disponíveis</h3></div>
+        <table>
+          <thead><tr>
+            <th scope="col">Arquivo</th><th scope="col">Data</th>
+            <th scope="col">Tamanho</th><th scope="col">Ações</th>
+          </tr></thead>
+          <tbody id="backupsList"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL: Criar/Editar Trilha -->
+<div class="modal-overlay" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+  <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto">
+    <div class="modal-header">
+      <h3 id="courseModalTitle">Nova Trilha</h3>
+      <button class="modal-close" id="closeCourseModal" aria-label="Fechar modal">✕</button>
+    </div>
+    <div id="courseModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: Gerenciar Aulas -->
+<div class="modal-overlay" id="lessonsModal" role="dialog" aria-modal="true" aria-labelledby="lessonsModalTitle">
+  <div class="modal" style="max-width:700px;max-height:90vh;overflow-y:auto">
+    <div class="modal-header">
+      <h3 id="lessonsModalTitle">Aulas da trilha</h3>
+      <button class="modal-close" id="closeLessonsModal" aria-label="Fechar modal">✕</button>
+    </div>
+    <div id="lessonsModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: Nova/Editar Aula -->
+<div class="modal-overlay" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+  <div class="modal" style="max-width:580px;max-height:90vh;overflow-y:auto">
+    <div class="modal-header">
+      <h3 id="lessonModalTitle">Nova Aula</h3>
+      <button class="modal-close" id="closeLessonModal" aria-label="Fechar modal">✕</button>
+    </div>
+    <div id="lessonModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: Materiais da trilha -->
+<div class="modal-overlay" id="materialsModal" role="dialog" aria-modal="true" aria-labelledby="materialsModalTitle">
+  <div class="modal" style="max-width:640px;max-height:90vh;overflow-y:auto">
+    <div class="modal-header">
+      <h3 id="materialsModalTitle">Materiais da trilha</h3>
+      <button class="modal-close" id="closeMaterialsModal" aria-label="Fechar modal">✕</button>
+    </div>
+    <div id="materialsModalBody"></div>
+  </div>
+</div>
+
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  requireAuth();
+  const user = JSON.parse(localStorage.getItem('ca_user') || '{}');
+  if (user.role !== 'admin') window.location.href = 'dashboard.html';
+
+  function escAdmin(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // Tabs
+  const tabTitles = { overview: 'Vis\u00E3o Geral', courses: 'Trilhas', users: 'Alunos', materials: 'Materiais', backup: 'Backup' };
+  document.querySelectorAll('[data-tab]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const tab = link.dataset.tab;
+      document.querySelectorAll('[data-tab]').forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById('tab-' + tab).style.display = '';
+      document.getElementById('topBarTitle').textContent = tabTitles[tab] || tab;
+      if (tab === 'overview')  loadOverview();
+      if (tab === 'courses')   loadCourses();
+      if (tab === 'users')     loadUsers();
+      if (tab === 'materials') loadAdminMaterials();
+      if (tab === 'backup')    loadBackups();
+    });
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', e => {
+    e.preventDefault();
+    localStorage.removeItem('ca_token');
+    localStorage.removeItem('ca_user');
+    window.location.href = '/pages/login.html';
+  });
+
+  const openModal  = id => document.getElementById(id).classList.add('open');
+  const closeModal = id => document.getElementById(id).classList.remove('open');
+  document.getElementById('closeCourseModal').onclick    = () => closeModal('courseModal');
+  document.getElementById('closeLessonsModal').onclick   = () => closeModal('lessonsModal');
+  document.getElementById('closeLessonModal').onclick    = () => closeModal('lessonModal');
+  document.getElementById('closeMaterialsModal').onclick = () => closeModal('materialsModal');
+
+  // Overview
+  async function loadOverview() {
+    try {
+      const data = await API.get('/admin/overview');
+      document.getElementById('overviewStats').innerHTML = [
+        { label: 'Total de alunos',   value: data.totalUsers,    delta: '+' + data.newUsersWeek + ' esta semana' },
+        { label: 'Aulas assistidas',  value: data.totalWatched,  delta: 'hoje' },
+        { label: 'Atividades feitas', value: data.totalActivity, delta: 'total' },
+        { label: 'Certificados',      value: data.totalCerts,    delta: 'emitidos' },
+      ].map(s => `<div class="admin-stat-card">
+        <div class="label">${s.label}</div>
+        <div class="value">${s.value}</div>
+        <div class="delta">${s.delta}</div>
+      </div>`).join('');
+
+      document.getElementById('activityLog').innerHTML = (data.recentActivity || []).map(a => `
+        <tr>
+          <td>${escAdmin(a.userName)}</td>
+          <td>${escAdmin(a.action)}</td>
+          <td>${escAdmin(a.courseName || '\u2014')}</td>
+          <td style="color:var(--text3)">${timeAgo(a.createdAt)}</td>
+        </tr>`).join('') ||
+        '<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Nenhuma atividade ainda</td></tr>';
+    } catch { showToast('Erro ao carregar overview', 'error'); }
+  }
+
+  // Courses
+  async function loadCourses() {
+    try {
+      const data = await API.get('/admin/courses');
+      const list = document.getElementById('coursesList');
+      list.innerHTML = data.courses.map(c => `
+        <div class="module-item">
+          <div class="module-status curr" style="font-size:1rem" aria-hidden="true">${escAdmin(c.emoji || '\uD83C\uDFAE')}</div>
+          <div class="module-info">
+            <h4>${escAdmin(c.name)}</h4>
+            <span>${escAdmin(c.level)} \u00B7 ${c.lessons ? c.lessons.length : 0} aulas \u00B7 ${c.enrollments || 0} alunos</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm secondary" onclick="openLessons('${escAdmin(c.id)}','${escAdmin(c.name).replace(/'/g,"\\\'")}')">Aulas</button>
+            <button class="btn-sm secondary" onclick="editCourse('${escAdmin(c.id)}')">Editar</button>
+            <button class="btn-sm danger"    onclick="deleteCourse('${escAdmin(c.id)}')">Excluir</button>
+          </div>
+        </div>`).join('') || '<p style="color:var(--text3);padding:16px">Nenhuma trilha criada ainda.</p>';
+    } catch { showToast('Erro ao carregar trilhas', 'error'); }
+  }
+
+  function buildCourseForm(course = {}) {
+    return `<form id="courseForm" style="display:flex;flex-direction:column;gap:16px">
+      <div class="form-group">
+        <label for="cf_name">Nome da trilha *</label>
+        <input type="text" id="cf_name" value="${escAdmin(course.name||'')}" placeholder="Ex: Plataformer Completo" required />
+      </div>
+      <div class="form-group">
+        <label for="cf_shortDesc">Descri\u00E7\u00E3o curta</label>
+        <input type="text" id="cf_shortDesc" value="${escAdmin(course.shortDesc||'')}" placeholder="Uma frase descrevendo o curso" />
+      </div>
+      <div class="form-group">
+        <label for="cf_description">Descri\u00E7\u00E3o completa</label>
+        <textarea id="cf_description" rows="3"
+          style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:10px 12px;font-size:.88rem;font-family:inherit;resize:vertical;outline:none"
+          placeholder="Descreva o conte\u00FAdo em detalhes...">${escAdmin(course.description||'')}</textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group" style="margin:0">
+          <label for="cf_level">N\u00EDvel</label>
+          <select id="cf_level" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:.88rem;outline:none">
+            <option value="Iniciante"     ${course.level==='Iniciante'?'selected':''}>Iniciante</option>
+            <option value="Intermedi\u00E1rio" ${course.level==='Intermedi\u00E1rio'?'selected':''}>Intermedi\u00E1rio</option>
+            <option value="Avan\u00E7ado" ${course.level==='Avan\u00E7ado'?'selected':''}>Avan\u00E7ado</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label for="cf_emoji">Emoji da trilha</label>
+          <input type="text" id="cf_emoji" value="${escAdmin(course.emoji||'\uD83C\uDFAE')}" maxlength="4" />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group" style="margin:0">
+          <label for="cf_duration">Dura\u00E7\u00E3o estimada</label>
+          <input type="text" id="cf_duration" value="${escAdmin(course.duration||'')}" placeholder="Ex: ~6h" />
+        </div>
+        <div class="form-group" style="margin:0">
+          <label for="cf_featured">Destaque?</label>
+          <select id="cf_featured" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:.88rem;outline:none">
+            <option value="false" ${!course.featured?'selected':''}>N\u00E3o</option>
+            <option value="true"  ${course.featured?'selected':''}>Sim \u2014 "Mais popular"</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:8px">
+        <button type="button" class="btn-sm secondary" onclick="closeModal('courseModal')">Cancelar</button>
+        <button type="submit" class="btn-sm" id="saveCourseBtn">Salvar trilha</button>
+      </div>
+    </form>`;
+  }
+
+  document.getElementById('btnNewCourse').addEventListener('click', () => {
+    document.getElementById('courseModalTitle').textContent = 'Nova Trilha';
+    document.getElementById('courseModalBody').innerHTML = buildCourseForm();
+    document.getElementById('courseForm').addEventListener('submit', async e => { e.preventDefault(); await saveCourse(null); });
+    openModal('courseModal');
+  });
+
+  async function editCourse(id) {
+    try {
+      const data = await API.get('/admin/courses/' + id);
+      document.getElementById('courseModalTitle').textContent = 'Editar Trilha';
+      document.getElementById('courseModalBody').innerHTML = buildCourseForm(data.course);
+      document.getElementById('courseForm').addEventListener('submit', async e => { e.preventDefault(); await saveCourse(id); });
+      openModal('courseModal');
+    } catch { showToast('Erro ao carregar trilha', 'error'); }
+  }
+
+  async function saveCourse(id) {
+    const btn = document.getElementById('saveCourseBtn');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+    const body = {
+      name:        document.getElementById('cf_name').value.trim(),
+      shortDesc:   document.getElementById('cf_shortDesc').value.trim(),
+      description: document.getElementById('cf_description').value.trim(),
+      level:       document.getElementById('cf_level').value,
+      emoji:       document.getElementById('cf_emoji').value.trim(),
+      duration:    document.getElementById('cf_duration').value.trim(),
+      featured:    document.getElementById('cf_featured').value === 'true',
+    };
+    try {
+      if (id) { await API.put('/admin/courses/' + id, body); showToast('Trilha atualizada!', 'success'); }
+      else    { await API.post('/admin/courses', body);       showToast('Trilha criada!', 'success'); }
+      closeModal('courseModal');
+      loadCourses();
+    } catch (err) {
+      showToast(err.message, 'error');
+      btn.disabled = false; btn.textContent = 'Salvar trilha';
+    }
+  }
+
+  async function deleteCourse(id) {
+    if (!confirm('Excluir esta trilha? Essa a\u00E7\u00E3o n\u00E3o pode ser desfeita.')) return;
+    try { await API.del('/admin/courses/' + id); showToast('Trilha exclu\u00EDda.', 'success'); loadCourses(); }
+    catch (err) { showToast(err.message, 'error'); }
+  }
+
+  // Lessons
+  let currentCourseId = null;
+
+  async function openLessons(courseId, courseName) {
+    currentCourseId = courseId;
+    document.getElementById('lessonsModalTitle').textContent = 'Aulas: ' + courseName;
+    await renderLessonsModal();
+    openModal('lessonsModal');
+  }
+
+  async function renderLessonsModal() {
+    try {
+      const data = await API.get('/admin/courses/' + currentCourseId + '/lessons');
+      const body = document.getElementById('lessonsModalBody');
+      body.innerHTML = `<div style="margin-bottom:16px;text-align:right">
+        <button class="btn-sm" id="btnAddLesson">+ Adicionar aula</button>
+      </div>
+      <div id="lessonsDraggable" style="display:flex;flex-direction:column;gap:8px">
+        ${data.lessons.map((l, i) => `
+          <div class="module-item" data-id="${escAdmin(l.id)}" style="cursor:default">
+            <div class="module-status curr" style="font-size:.75rem;font-weight:700" aria-hidden="true">${i+1}</div>
+            <div class="module-info">
+              <h4>${escAdmin(l.title)}</h4>
+              <span>${l.type === 'video' ? '\uD83C\uDFA5 V\u00EDdeo' : '\uD83D\uDCDD Atividade'} \u00B7 ${escAdmin(l.duration||'\u2014')}</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="btn-sm secondary" onclick="editLesson('${escAdmin(l.id)}')">Editar</button>
+              <button class="btn-sm danger"    onclick="deleteLesson('${escAdmin(l.id)}')">✕</button>
+            </div>
+          </div>`).join('') || '<p style="color:var(--text3);text-align:center;padding:20px">Nenhuma aula ainda.</p>'}
+      </div>
+      <p style="font-size:.75rem;color:var(--text3);margin-top:12px">As aulas s\u00E3o liberadas em ordem sequencial.</p>`;
+      document.getElementById('btnAddLesson').onclick = () => openLessonForm(null);
+    } catch { showToast('Erro ao carregar aulas', 'error'); }
+  }
+
+  function buildLessonForm(lesson = {}) {
+    const isAct = lesson.type === 'activity';
+    return `<form id="lessonForm" style="display:flex;flex-direction:column;gap:14px">
+      <div class="form-group">
+        <label for="lf_title">T\u00EDtulo da aula *</label>
+        <input type="text" id="lf_title" value="${escAdmin(lesson.title||'')}" placeholder="Ex: Criando seu primeiro sprite" required />
+      </div>
+      <div class="form-group">
+        <label for="lf_type">Tipo</label>
+        <select id="lf_type" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:.88rem;outline:none" onchange="toggleLessonType(this.value)">
+          <option value="video"    ${!isAct?'selected':''}>&#127909; V\u00EDdeo</option>
+          <option value="activity" ${isAct?'selected':''}>&#128221; Atividade</option>
+        </select>
+      </div>
+      <div id="videoFields" style="${isAct?'display:none':''}">
+        <div class="form-group">
+          <label for="lf_videoType">Tipo de v\u00EDdeo</label>
+          <select id="lf_videoType" style="width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:.88rem;outline:none">
+            <option value="youtube" ${lesson.videoType==='youtube'||!lesson.videoType?'selected':''}>YouTube</option>
+            <option value="url"     ${lesson.videoType==='url'?'selected':''}>URL direta (MP4)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="lf_videoUrl">URL do v\u00EDdeo</label>
+          <input type="text" id="lf_videoUrl" value="${escAdmin(lesson.videoUrl||'')}" placeholder="https://youtube.com/watch?v=..." />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group" style="margin:0">
+            <label for="lf_duration">Dura\u00E7\u00E3o</label>
+            <input type="text" id="lf_duration" value="${escAdmin(lesson.duration||'')}" placeholder="Ex: 12m" />
+          </div>
+          <div class="form-group" style="margin:0">
+            <label for="lf_requiredPct">% m\u00EDnimo para concluir</label>
+            <input type="number" id="lf_requiredPct" value="${lesson.requiredPercent||80}" min="10" max="100" />
+          </div>
+        </div>
+      </div>
+      <div id="activityFields" style="${isAct?'':'display:none'}">
+        <div class="form-group">
+          <label for="lf_actTitle">T\u00EDtulo da atividade</label>
+          <input type="text" id="lf_actTitle" value="${escAdmin(lesson.activityTitle||'')}" placeholder="Ex: Teste seus conhecimentos" />
+        </div>
+        <div id="questionsContainer" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px"></div>
+        <button type="button" class="btn-sm secondary" id="btnAddQuestion">+ Adicionar quest\u00E3o</button>
+      </div>
+      <div class="form-group">
+        <label for="lf_description">Descri\u00E7\u00E3o / resumo</label>
+        <textarea id="lf_description" rows="2"
+          style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:10px 12px;font-size:.88rem;font-family:inherit;resize:vertical;outline:none"
+          placeholder="O que o aluno vai aprender...">${escAdmin(lesson.description||'')}</textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm secondary" onclick="closeModal('lessonModal');openModal('lessonsModal')">Cancelar</button>
+        <button type="submit" class="btn-sm" id="saveLessonBtn">Salvar aula</button>
+      </div>
+    </form>`;
+  }
+
+  let lessonQuestions = [];
+
+  function openLessonForm(lessonId, lesson = null) {
+    closeModal('lessonsModal');
+    document.getElementById('lessonModalTitle').textContent = lessonId ? 'Editar Aula' : 'Nova Aula';
+    document.getElementById('lessonModalBody').innerHTML = buildLessonForm(lesson || {});
+    lessonQuestions = lesson && lesson.questions ? [...lesson.questions] : [];
+    renderQuestions();
+    document.getElementById('btnAddQuestion').addEventListener('click', () => {
+      lessonQuestions.push({ question: '', options: ['','','',''], correctIndex: 0, explanation: '' });
+      renderQuestions();
+    });
+    document.getElementById('lessonForm').addEventListener('submit', async e => { e.preventDefault(); await saveLesson(lessonId); });
+    openModal('lessonModal');
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    if (!container) return;
+    container.innerHTML = lessonQuestions.map((q, qi) => `
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="font-size:.85rem">Quest\u00E3o ${qi+1}</strong>
+          <button type="button" class="btn-sm danger" onclick="removeQuestion(${qi})">Remover</button>
+        </div>
+        <div class="form-group">
+          <label>Pergunta</label>
+          <input type="text" value="${escAdmin(q.question||'')}" oninput="lessonQuestions[${qi}].question=this.value"
+            placeholder="Qual \u00E9..."
+            style="width:100%;padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:.85rem;outline:none" />
+        </div>
+        ${[0,1,2,3].map(oi => `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <input type="radio" name="correct_${qi}" ${q.correctIndex===oi?'checked':''} onchange="lessonQuestions[${qi}].correctIndex=${oi}" style="accent-color:var(--accent)" aria-label="Op\u00E7\u00E3o correta" />
+            <input type="text" value="${escAdmin((q.options&&q.options[oi])||'')}" oninput="lessonQuestions[${qi}].options[${oi}]=this.value"
+              placeholder="Op\u00E7\u00E3o ${oi+1}"
+              style="flex:1;padding:7px 10px;background:var(--surface);border:1px solid var(--border2);border-radius:7px;color:var(--text);font-size:.83rem;outline:none" />
+          </div>`).join('')}
+        <div class="form-group" style="margin-top:6px;margin-bottom:0">
+          <label>Explica\u00E7\u00E3o (opcional)</label>
+          <input type="text" value="${escAdmin(q.explanation||'')}" oninput="lessonQuestions[${qi}].explanation=this.value"
+            placeholder="Por que esta \u00E9 a resposta correta..."
+            style="width:100%;padding:7px 10px;background:var(--surface);border:1px solid var(--border2);border-radius:7px;color:var(--text);font-size:.82rem;outline:none" />
+        </div>
+      </div>`).join('');
+  }
+
+  window.removeQuestion = (qi) => { lessonQuestions.splice(qi, 1); renderQuestions(); };
+  window.toggleLessonType = (type) => {
+    document.getElementById('videoFields').style.display    = type === 'video'    ? '' : 'none';
+    document.getElementById('activityFields').style.display = type === 'activity' ? '' : 'none';
+  };
+
+  async function saveLesson(lessonId) {
+    const btn = document.getElementById('saveLessonBtn');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+    const type = document.getElementById('lf_type').value;
+    const body = {
+      title:       document.getElementById('lf_title').value.trim(),
+      type,
+      description: document.getElementById('lf_description').value.trim(),
+      ...(type === 'video' ? {
+        videoType:       document.getElementById('lf_videoType').value,
+        videoUrl:        document.getElementById('lf_videoUrl').value.trim(),
+        duration:        document.getElementById('lf_duration').value.trim(),
+        requiredPercent: parseInt(document.getElementById('lf_requiredPct').value) || 80,
+      } : {
+        activityTitle: document.getElementById('lf_actTitle').value.trim(),
+        questions:     lessonQuestions,
+      }),
+    };
+    try {
+      if (lessonId) { await API.put('/admin/courses/'+currentCourseId+'/lessons/'+lessonId, body); showToast('Aula atualizada!','success'); }
+      else          { await API.post('/admin/courses/'+currentCourseId+'/lessons', body);           showToast('Aula adicionada!','success'); }
+      closeModal('lessonModal');
+      openModal('lessonsModal');
+      await renderLessonsModal();
+    } catch (err) {
+      showToast(err.message, 'error');
+      btn.disabled = false; btn.textContent = 'Salvar aula';
+    }
+  }
+
+  window.editLesson = async (lessonId) => {
+    try {
+      const data = await API.get('/admin/courses/'+currentCourseId+'/lessons/'+lessonId);
+      openLessonForm(lessonId, data.lesson);
+    } catch { showToast('Erro ao carregar aula', 'error'); }
+  };
+
+  window.deleteLesson = async (lessonId) => {
+    if (!confirm('Excluir esta aula?')) return;
+    try { await API.del('/admin/courses/'+currentCourseId+'/lessons/'+lessonId); showToast('Aula exclu\u00EDda.','success'); renderLessonsModal(); }
+    catch (err) { showToast(err.message, 'error'); }
+  };
+
+  // Users
+  async function loadUsers(search = '') {
+    try {
+      const data = await API.get('/admin/users' + (search ? '?q=' + encodeURIComponent(search) : ''));
+      document.getElementById('usersList').innerHTML = data.users.map(u => `
+        <tr>
+          <td><strong>${escAdmin(u.name)}</strong></td>
+          <td style="color:var(--text2)">${escAdmin(u.email)}</td>
+          <td>Nv ${u.level}</td>
+          <td>${u.xp} XP</td>
+          <td>${u.enrollments||0}</td>
+          <td style="color:var(--text3)">${new Date(u.createdAt).toLocaleDateString('pt-BR')}</td>
+          <td><button class="btn-sm danger" onclick="deleteUser('${escAdmin(u.id)}')">Excluir</button></td>
+        </tr>`).join('') ||
+        '<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:20px">Nenhum aluno encontrado</td></tr>';
+    } catch { showToast('Erro ao carregar alunos', 'error'); }
+  }
+
+  window.deleteUser = async (id) => {
+    if (!confirm('Excluir este aluno? Todos os dados de progresso ser\u00E3o removidos.')) return;
+    try { await API.del('/admin/users/'+id); showToast('Aluno removido.','success'); loadUsers(); }
+    catch (err) { showToast(err.message, 'error'); }
+  };
+
+  let searchTimer;
+  document.getElementById('searchUsers')?.addEventListener('input', e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => loadUsers(e.target.value), 300);
+  });
+
+  document.getElementById('btnExportCsv')?.addEventListener('click', async () => {
+    const token = localStorage.getItem('ca_token');
+    try {
+      const res = await fetch('/api/admin/export/users-csv', { headers: { Authorization: 'Bearer ' + token } });
+      if (!res.ok) { showToast('Erro ao exportar', 'error'); return; }
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href = url; a.download = 'alunos_' + new Date().toISOString().slice(0,10) + '.csv';
+      a.click(); URL.revokeObjectURL(url);
+    } catch { showToast('Erro ao exportar CSV', 'error'); }
+  });
+
+  // Backups
+  function formatBytes(b) {
+    if (b == null) return '\u2014';
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+    return (b/1048576).toFixed(1) + ' MB';
+  }
+
+  async function loadBackups() {
+    const tbody = document.getElementById('backupsList');
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Carregando...</td></tr>';
+    try {
+      const data = await API.get('/admin/backups');
+      tbody.innerHTML = (data.backups || []).map(b => `
+        <tr>
+          <td><code style="font-size:.8rem">${escAdmin(b.file)}</code></td>
+          <td>${new Date(b.createdAt).toLocaleString('pt-BR')}</td>
+          <td>${formatBytes(b.sizeBytes)}</td>
+          <td><button class="btn-sm secondary" onclick="downloadBackup('${escAdmin(b.file)}')">Baixar</button></td>
+        </tr>`).join('') ||
+        '<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:20px">Nenhum backup ainda. Clique em "Gerar backup agora".</td></tr>';
+    } catch { showToast('Erro ao carregar backups', 'error'); }
+  }
+
+  window.downloadBackup = async (file) => {
+    const token = localStorage.getItem('ca_token');
+    try {
+      const res = await fetch('/api/admin/backups/' + encodeURIComponent(file), { headers: { Authorization: 'Bearer ' + token } });
+      if (!res.ok) { showToast('Erro ao baixar backup', 'error'); return; }
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href = url; a.download = file;
+      a.click(); URL.revokeObjectURL(url);
+    } catch { showToast('Erro ao baixar backup', 'error'); }
+  };
+
+  document.getElementById('btnNewBackup')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btnNewBackup');
+    btn.disabled = true; btn.textContent = 'Gerando...';
+    try {
+      await API.post('/admin/backups');
+      showToast('Backup gerado!', 'success');
+      loadBackups();
+    } catch (err) { showToast(err.message || 'Erro ao gerar backup', 'error'); }
+    finally { btn.disabled = false; btn.textContent = '💾 Gerar backup agora'; }
+  });
+
+  // Admin Materials
+  let matCurrentCourseId = null;
+
+  async function loadAdminMaterials() {
+    const container = document.getElementById('adminMaterialsList');
+    container.innerHTML = '<p style="color:var(--text3)">Carregando trilhas...</p>';
+    try {
+      const data = await API.get('/admin/courses');
+      if (!data.courses || data.courses.length === 0) {
+        container.innerHTML = '<p style="color:var(--text3);padding:20px">Nenhuma trilha criada ainda.</p>';
+        return;
+      }
+      container.innerHTML = data.courses.map(c => `
+        <div class="module-item" style="cursor:default;margin-bottom:8px">
+          <div class="module-status curr" style="font-size:1.2rem" aria-hidden="true">${escAdmin(c.emoji||'\uD83D\uDCDA')}</div>
+          <div class="module-info">
+            <h4>${escAdmin(c.name)}</h4>
+            <span>${escAdmin(c.level)} \u00B7 ${(c.lessons||[]).length} aulas \u00B7 ${(c.materials||[]).length} materiais</span>
+          </div>
+          <button class="btn-sm secondary" onclick="openMaterials('${escAdmin(c.id)}','${escAdmin(c.name).replace(/'/g,"\\'")}')">
+            Gerenciar materiais
+          </button>
+        </div>`).join('');
+    } catch { container.innerHTML = '<p style="color:var(--red)">Erro ao carregar trilhas.</p>'; }
+  }
+
+  window.openMaterials = async function(courseId, courseName) {
+    matCurrentCourseId = courseId;
+    document.getElementById('materialsModalTitle').textContent = 'Materiais: ' + courseName;
+    await renderMaterialsModal();
+    openModal('materialsModal');
+  };
+
+  async function renderMaterialsModal() {
+    const body = document.getElementById('materialsModalBody');
+    body.innerHTML = '<p style="color:var(--text3)">Carregando...</p>';
+    try {
+      const data = await API.get('/admin/courses/'+matCurrentCourseId+'/materials');
+      const addForm = `
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:24px">
+          <h4 style="font-size:.9rem;font-weight:700;margin-bottom:14px">+ Adicionar material ao curso</h4>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="form-group" style="margin:0">
+              <label for="mat_title">T\u00EDtulo *</label>
+              <input type="text" id="mat_title" placeholder="Ex: Apostila \u2014 Introdu\u00E7\u00E3o ao Construct 3"
+                style="width:100%;padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:.85rem;outline:none" />
+            </div>
+            <div class="form-group" style="margin:0">
+              <label for="mat_url">URL do arquivo *</label>
+              <input type="url" id="mat_url" placeholder="https://drive.google.com/..."
+                style="width:100%;padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:.85rem;outline:none" />
+            </div>
+            <div class="form-group" style="margin:0">
+              <label for="mat_desc">Descri\u00E7\u00E3o (opcional)</label>
+              <input type="text" id="mat_desc" placeholder="O que o aluno vai encontrar..."
+                style="width:100%;padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:.85rem;outline:none" />
+            </div>
+            <div style="text-align:right">
+              <button class="btn-sm" id="btnSaveMat">Adicionar material</button>
+            </div>
+          </div>
+        </div>`;
+
+      const courseMatsHtml = data.courseMaterials.length === 0
+        ? '<p style="color:var(--text3);font-size:.85rem;padding:8px 0">Nenhum material cadastrado ainda.</p>'
+        : data.courseMaterials.map(m => `
+          <div class="module-item" style="cursor:default;margin-bottom:6px">
+            <div style="font-size:1.1rem" aria-hidden="true">\uD83D\uDCC4</div>
+            <div class="module-info">
+              <h4 style="font-size:.85rem">${escAdmin(m.title)}</h4>
+              <span><a href="${escAdmin(m.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">Ver arquivo</a>${m.description?' \u00B7 '+escAdmin(m.description):''}</span>
+            </div>
+            <button class="btn-sm danger" onclick="deleteMaterial('${escAdmin(m.id)}')">✕</button>
+          </div>`).join('');
+
+      body.innerHTML = addForm + `
+        <h4 style="font-size:.9rem;font-weight:700;margin-bottom:12px">Materiais do curso</h4>
+        <div id="courseMatsContainer">${courseMatsHtml}</div>`;
+
+      document.getElementById('btnSaveMat').addEventListener('click', async () => {
+        const title = document.getElementById('mat_title').value.trim();
+        const url   = document.getElementById('mat_url').value.trim();
+        const desc  = document.getElementById('mat_desc').value.trim();
+        if (!title || !url) { showToast('T\u00EDtulo e URL s\u00E3o obrigat\u00F3rios.', 'error'); return; }
+        const btn = document.getElementById('btnSaveMat');
+        btn.disabled = true; btn.textContent = 'Salvando...';
+        try {
+          await API.post('/admin/courses/'+matCurrentCourseId+'/materials', { title, url, description: desc });
+          showToast('Material adicionado!', 'success');
+          await renderMaterialsModal();
+          loadAdminMaterials();
+        } catch (err) { showToast(err.message, 'error'); btn.disabled=false; btn.textContent='Adicionar material'; }
+      });
+    } catch { body.innerHTML = '<p style="color:var(--red)">Erro ao carregar materiais.</p>'; }
+  }
+
+  window.deleteMaterial = async (materialId) => {
+    if (!confirm('Remover este material?')) return;
+    try { await API.del('/admin/courses/'+matCurrentCourseId+'/materials/'+materialId); showToast('Material removido.','success'); await renderMaterialsModal(); loadAdminMaterials(); }
+    catch (err) { showToast(err.message, 'error'); }
+  };
+
+  function timeAgo(dateStr) {
+    const diff = Date.now() - new Date(dateStr).getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 1)  return 'agora';
+    if (m < 60) return m + 'min atr\u00E1s';
+    const h = Math.floor(m/60);
+    if (h < 24) return h + 'h atr\u00E1s';
+    return Math.floor(h/24) + 'd atr\u00E1s';
+  }
+
+  loadOverview();
+  window.initBell && window.initBell();
+
+  (function() {
+    const overlay = document.createElement('div');
+    overlay.id = 'sidebarOverlay';
+    overlay.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:49;';
+    document.body.appendChild(overlay);
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar) return;
+    const toggle = () => {
+      const open = sidebar.classList.toggle('open');
+      overlay.style.display = open ? 'block' : 'none';
+      const btn = document.getElementById('sidebarToggle');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    document.getElementById('sidebarToggle')?.addEventListener('click', toggle);
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.style.display = 'none';
+      const btn = document.getElementById('sidebarToggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  })();
+</script>
+</body>
+</html>
